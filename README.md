@@ -1,49 +1,56 @@
-# Описание.
+# Blogicum
 
-## Проект django_sprint3.
+Blogicum - учебный Django-проект для публикации записей личного блога.
 
-## Технологии:
-* Python 3.7
-* Django 3.2
-* SQlite3
-* JSON
+## Возможности
 
-## Описание проекта
+- публикации с автором, категорией и географической меткой;
+- отложенные публикации по дате и времени;
+- скрытие публикаций и категорий;
+- управление публикациями, категориями и местоположениями через админ-зону;
+- русская локализация административной панели.
 
-Доработка проекта django_sprint1.
-Небольшая социальная сеть для публикации личных дневников. Данные для БД находятся в файле db.json.
-![image](https://github.com/RiSSoL-86/django_sprint3/assets/110422516/99f01781-dc7d-4715-9dc9-ada61b22ff0a)
+## Технологии
 
+- Python
+- Django 3.2
+- SQLite
+- pytest
 
-## Как запустить проект:
+## Запуск проекта
 
-* Клонировать репозиторий и перейти в него в командной строке:
+Клонируйте репозиторий и перейдите в папку проекта:
 
-        git clone git@github.com:RiSSoL-86/django_sprint3.git
-        cd django_sprint3
+```bash
+git clone <адрес репозитория>
+cd django_sprint3
+```
 
-* Cоздать и активировать виртуальное окружение:
+Создайте и активируйте виртуальное окружение:
 
-        python -m venv venv
-        source venv/Scripts/activate
+```bash
+python -m venv venv
+source venv/bin/activate
+```
 
-* Установить зависимости из файла requirements.txt:
+Установите зависимости:
 
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
-* Выполнить миграции:
+Перейдите в папку Django-проекта, примените миграции и загрузите фикстуры:
 
-        python manage.py migrate
+```bash
+cd blogicum
+python manage.py migrate
+python manage.py loaddata ../db.json
+```
 
-* Загрузить фикстуры:
+Запустите сервер разработки:
 
-        python manage.py loaddata db.json
+```bash
+python manage.py runserver
+```
 
-* Запустить проект:
-
-        python manage.py runserver
-
-* Перейти на локальный сервер:
-
-        http://127.0.0.1:8000/
+Проект будет доступен по адресу `http://127.0.0.1:8000/`.
